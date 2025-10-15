@@ -18,7 +18,9 @@ body {
   margin: 0;
   margin-top: 20px;
   display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
+  justify-content: left;
+
 }
 
 .movie-grid li {
