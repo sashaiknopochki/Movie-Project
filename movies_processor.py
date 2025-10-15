@@ -58,7 +58,7 @@ def update_movie():
     if movie_name in movies:
         new_rating = float(input("Enter a new rating (0-10): "))
         new_year = int(input("Enter the year: "))
-        movie_storage_sql.update_movie(movie_name, new_rating, new_year)
+        movie_storage_sql.update_movie(movie_name, new_year, new_rating)
         print(f"'{movie_name}' updated.")
         pause_program()
     else:

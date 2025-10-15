@@ -51,6 +51,12 @@ def delete_movie(title):
             print(f"Error: {e}")
 
 
-def update_movie(title, rating):
+def update_movie(title, year, rating):
     """Update a movie's rating in the database."""
-    pass
+    with engine.connect() as connection:
+        try:
+            connection.execute(text("UPDATE movies SET rating = :rating WHERE title = :title"), #, year = :year
+                               {"title": title, "year": year, "rating": rating})
+            connection.commit()
+        except Exception as e:
+            print(f"Error: {e}")
