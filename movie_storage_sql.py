@@ -4,16 +4,14 @@ from dotenv import load_dotenv
 import requests
 import json
 
-# Define databases URLs
+# Define the local database URL
 DB_URL = "sqlite:///movies.sqlite3"
+
+# Establish connection to OMDb API
 load_dotenv()
 api_key = os.getenv('API_KEY')
 OMDb_URL = f"http://www.omdbapi.com/?apikey={api_key}&t="
 
-query_name = input("Enter a movie name: ")
-response = requests.get(OMDb_URL + query_name)
-answer = json.loads(response.text)
-print(answer)
 
 # Create the engine
 engine = create_engine(DB_URL, echo=True)
@@ -40,16 +38,25 @@ def list_movies():
     return {row[0]: {"year": row[1], "rating": row[2]} for row in movies}
 
 
-def add_movie(title, year, rating):
+def add_movie(movie_name):
     """Add a new movie to the database."""
     with engine.connect() as connection:
         try:
+            response = requests.get(OMDb_URL + movie_name)
+            answer = json.loads(response.text)
+            title = answer["Title"]
+            year = answer["Year"]
+            rating = answer["Ratings"][0]["Value"]
             connection.execute(text("INSERT INTO movies (title, year, rating) VALUES (:title, :year, :rating)"),
                                {"title": title, "year": year, "rating": rating})
             connection.commit()
-            # print(f"Movie '{title}' added successfully.")
+            print(f"Movie '{title}, {year}' added successfully.")
+        except KeyError:
+            print(f"Error: {answer['Error']}")
+        except requests.exceptions.ConnectionError:
+            print("No internet connection.")
         except Exception as e:
-            print(f"Error: {e}")
+            print(f"An unexpected error occurred: {e}")
 
 
 def delete_movie(title):

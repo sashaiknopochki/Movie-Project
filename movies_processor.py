@@ -1,10 +1,14 @@
 from random import randint
 import movie_storage_sql
 
-movies = movie_storage_sql.list_movies()
+
+# UTILITIES
 
 
-# FEATURES
+def get_movies():
+    """Fetches the current, fresh list of movies from the LOCAL database."""
+    return movie_storage_sql.list_movies()
+
 
 # Pause
 def pause_program():
@@ -12,6 +16,9 @@ def pause_program():
 Press Enter to continue...
 """)
     menu_interface()
+
+
+# FEATURES
 
 
 # 0. Exit
@@ -22,6 +29,7 @@ Goodbye Looser!""")
 
 # 1. List movies
 def list_movies():
+    movies = get_movies()
     print(f"""
 {len(movies)} movies in total:
 """)
@@ -32,15 +40,15 @@ def list_movies():
 
 # 2. Add movie
 def add_movie():
-    movie_name = input("Enter new movie name: ")
+    movie_name = input("Enter the full name of the movie you'd like to add: ")
     movie_storage_sql.add_movie(movie_name)
-    print(f"'{movie_name}' was added.")
     pause_program()
 
 
 # 3. Delete movie
 def delete_movie():
-    movie_name = input("Enter the full name of a movie you'd like to delete: ")
+    movies = get_movies()
+    movie_name = input("Enter the full name of the movie you'd like to delete: ")
     if movie_name in movies:
         movie_storage_sql.delete_movie(movie_name)
         print(f"'{movie_name}' is deleted.")
@@ -52,6 +60,7 @@ def delete_movie():
 
 # 4. Update movie
 def update_movie():
+    movies = get_movies()
     movie_name = input("Enter the full name of a movie you'd like to update: ")
     if movie_name in movies:
         new_rating = float(input("Enter a new rating (0-10): "))
@@ -66,6 +75,7 @@ def update_movie():
 
 # 5. Stats
 def stats():
+    movies = get_movies()
     ratings = []
     sorted_movies = sorted(movies.items(), key=lambda x: x[1]['rating'], reverse=True)
     for title, details in sorted_movies:
@@ -112,6 +122,7 @@ Movies stats:
 
 # 6. Random movie
 def random_movie():
+    movies = get_movies()
     movies_list = list(movies.keys())
     random_index = randint(0, len(movies_list) - 1)
     random_title = movies_list[random_index]
@@ -121,6 +132,7 @@ def random_movie():
 
 # 7. Search movie
 def search_movie():
+    movies = get_movies()
     query = input("Enter part of movie name: ").lower()
     movies_found = 0
     print("""
@@ -138,6 +150,7 @@ Search results:
 
 # 8. Movies sorted by rating
 def movies_sorted():
+    movies = get_movies()
     sorted_movies = sorted(movies.items(), key=lambda item: item[1]['rating'], reverse=True)
     print("""
     Movies sorted by rating:
