@@ -38,6 +38,21 @@ def list_movies():
     return {row[0]: {"year": row[1], "rating": row[2]} for row in movies}
 
 
+def get_poster(title):
+    """Parse the poster URL from OMDb for a movie from the local database."""
+    movies = list_movies()
+    try:
+        response = requests.get(OMDb_URL + title)
+        answer = json.loads(response.text)
+        poster_url = answer["Poster"]
+        return poster_url
+    except KeyError:
+        noise = 'https://create.routenote.com/blog/wp-content/uploads/2024/02/white-noise-1400x825-1.jpg'
+        return noise
+    except Exception as e:
+        print(f"An unexpected error occurred: {e}")
+
+
 def add_movie(movie_name):
     """Add a new movie to the database."""
     with engine.connect() as connection:

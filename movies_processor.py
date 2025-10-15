@@ -1,5 +1,6 @@
 from random import randint
 import movie_storage_sql
+import os
 
 
 # UTILITIES
@@ -160,7 +161,59 @@ def movies_sorted():
     pause_program()
 
 
+# 9. Generate website
+
+# Read html template file
+def load_html(file_path):
+    """Loads a HTML file"""
+    with open(file_path, 'r') as dataobj:
+        html: str = dataobj.read()
+        return html
+
+# Create HTML-markup string
+#html_string = "Hello World"
+def create_html_string():
+    movies = get_movies()
+    output = ''
+    for title, details in movies.items():
+        poster = movie_storage_sql.get_poster(title)
+        output += f'<li>\n'
+        output += f'    <div class="movie">\n'
+        output += f'        <img class="movie-poster" src="{poster}">\n'
+        output += f'        <div class="movie-title">{title}</div>\n'
+        output += f'        <div class="movie-year">{details["year"]}</div>\n'
+        output += f'    </div>\n'
+        output += f'</li>\n'
+    return output
+
+# Write html result file
+def create_html(file_path, data):
+    """Creates a new html file from a data"""
+    # Get the directory where this script is located
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    # Create file in the same directory as the script
+    full_path = os.path.join(script_dir, file_path)
+    with open(file_path, 'w') as fileobj:
+        fileobj.write(data)
+    print(f"""
+File created at: {os.path.abspath(file_path)}""")
+
+# Generate website
+def generate_website(template_file_path, output_file_path):
+    # Load template
+    template = load_html(template_file_path)
+    # Create HTML markup for cards
+    data = create_html_string()
+    # Paste cards into the template
+    new_html = template.replace('__TEMPLATE_MOVIE_GRID__', data)
+    # Write the template with cards to the new file
+    create_html(output_file_path, new_html)
+    pause_program()
+
+
+
 # PROGRAM
+
 
 # Menu text
 menu = """********** My Movies Database **********
@@ -175,9 +228,10 @@ Menu:
 6. Random movie
 7. Search movie
 8. Movies sorted by rating
-9. Movies sorted by year
+9. Generate website
 10. Filter movies
 """
+
 
 # Menu interface
 def menu_interface():
@@ -205,7 +259,7 @@ def menu_interface():
         elif choice == "8":  #sorted by rating
             movies_sorted()
         elif choice == "9":  #sorted by year
-            pass
+            generate_website('_static/index_template.html', '_static/index.html')
         elif choice == "10":  #filter
             pass
         else:
