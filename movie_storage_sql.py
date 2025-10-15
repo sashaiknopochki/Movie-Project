@@ -14,7 +14,7 @@ OMDb_URL = f"http://www.omdbapi.com/?apikey={api_key}&t="
 
 
 # Create the engine
-engine = create_engine(DB_URL, echo=True)
+engine = create_engine(DB_URL, echo=False)
 
 # Create the movies table if it does not exist
 with engine.connect() as connection:
@@ -46,7 +46,8 @@ def add_movie(movie_name):
             answer = json.loads(response.text)
             title = answer["Title"]
             year = answer["Year"]
-            rating = answer["Ratings"][0]["Value"]
+            # Extract numeric rating from imdbRating instead of Ratings array
+            rating = float(answer.get("imdbRating", 0))
             connection.execute(text("INSERT INTO movies (title, year, rating) VALUES (:title, :year, :rating)"),
                                {"title": title, "year": year, "rating": rating})
             connection.commit()
