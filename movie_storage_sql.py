@@ -1,7 +1,19 @@
 from sqlalchemy import create_engine, text
+import os
+from dotenv import load_dotenv
+import requests
+import json
 
-# Define the database URL
+# Define databases URLs
 DB_URL = "sqlite:///movies.sqlite3"
+load_dotenv()
+api_key = os.getenv('API_KEY')
+OMDb_URL = f"http://www.omdbapi.com/?apikey={api_key}&t="
+
+query_name = input("Enter a movie name: ")
+response = requests.get(OMDb_URL + query_name)
+answer = json.loads(response.text)
+print(answer)
 
 # Create the engine
 engine = create_engine(DB_URL, echo=True)

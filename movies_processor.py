@@ -33,9 +33,7 @@ def list_movies():
 # 2. Add movie
 def add_movie():
     movie_name = input("Enter new movie name: ")
-    movie_year = int(input("Enter new movie year: "))
-    movie_rating = float(input("Enter new movie rating (0-10): "))
-    movie_storage_sql.add_movie(movie_name, movie_year, movie_rating)
+    movie_storage_sql.add_movie(movie_name)
     print(f"'{movie_name}' was added.")
     pause_program()
 

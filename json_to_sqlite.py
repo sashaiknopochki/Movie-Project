@@ -3,7 +3,7 @@ import sqlite3
 
 # 1. Define the file names
 JSON_FILE = 'movies.json'
-DATABASE_FILE = 'movies.db'
+DATABASE_FILE = 'movies.sqlite3'
 
 # 2. Connect to SQLite database (creates the file if it doesn't exist)
 conn = sqlite3.connect(DATABASE_FILE)
