@@ -1,28 +1,10 @@
 from random import randint
-import movie_storage
+import movie_storage_sql
 
-movies = movie_storage.get_movies()
-
-# Menu text
-menu = """********** My Movies Database **********
-
-Menu:
-0. Exit
-1. List movies
-2. Add movie
-3. Delete movie
-4. Update movie
-5. Stats
-6. Random movie
-7. Search movie
-8. Movies sorted by rating
-9. Movies sorted by year
-10. Filter movies
-"""
+movies = movie_storage_sql.list_movies()
 
 
-# MENU FUNCTIONS
-
+# FEATURES
 
 # Pause
 def pause_program():
@@ -167,6 +149,23 @@ def movies_sorted():
 
 
 # PROGRAM
+
+# Menu text
+menu = """********** My Movies Database **********
+
+Menu:
+0. Exit
+1. List movies
+2. Add movie
+3. Delete movie
+4. Update movie
+5. Stats
+6. Random movie
+7. Search movie
+8. Movies sorted by rating
+9. Movies sorted by year
+10. Filter movies
+"""
 
 # Menu interface
 def menu_interface():
