@@ -11,6 +11,7 @@ def pause_program():
     input("""
 Press Enter to continue...
 """)
+    menu_interface()
 
 
 # 0. Exit
@@ -34,7 +35,7 @@ def add_movie():
     movie_name = input("Enter new movie name: ")
     movie_year = int(input("Enter new movie year: "))
     movie_rating = float(input("Enter new movie rating (0-10): "))
-    movie_storage.add_movie(movie_name, movie_year, movie_rating)
+    movie_storage_sql.add_movie(movie_name, movie_year, movie_rating)
     print(f"'{movie_name}' was added.")
     pause_program()
 
@@ -43,7 +44,7 @@ def add_movie():
 def delete_movie():
     movie_name = input("Enter the full name of a movie you'd like to delete: ")
     if movie_name in movies:
-        movie_storage.delete_movie(movie_name)
+        movie_storage_sql.delete_movie(movie_name)
         print(f"'{movie_name}' is deleted.")
         pause_program()
     else:
@@ -57,7 +58,7 @@ def update_movie():
     if movie_name in movies:
         new_rating = float(input("Enter a new rating (0-10): "))
         new_year = int(input("Enter the year: "))
-        movie_storage.update_movie(movie_name, new_rating, new_year)
+        movie_storage_sql.update_movie(movie_name, new_rating, new_year)
         print(f"'{movie_name}' updated.")
         pause_program()
     else:

@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine, text
 
 # Define the database URL
-DB_URL = "sqlite:///movies.db"
+DB_URL = "sqlite:///movies.sqlite3"
 
 # Create the engine
 engine = create_engine(DB_URL, echo=True)
@@ -27,6 +27,7 @@ def list_movies():
 
     return {row[0]: {"year": row[1], "rating": row[2]} for row in movies}
 
+
 def add_movie(title, year, rating):
     """Add a new movie to the database."""
     with engine.connect() as connection:
@@ -34,13 +35,21 @@ def add_movie(title, year, rating):
             connection.execute(text("INSERT INTO movies (title, year, rating) VALUES (:title, :year, :rating)"),
                                {"title": title, "year": year, "rating": rating})
             connection.commit()
-            print(f"Movie '{title}' added successfully.")
+            # print(f"Movie '{title}' added successfully.")
         except Exception as e:
             print(f"Error: {e}")
 
+
 def delete_movie(title):
     """Delete a movie from the database."""
-    pass
+    with engine.connect() as connection:
+        try:
+            connection.execute(text("DELETE FROM movies WHERE title = :title"), {"title": title})
+            connection.commit()
+            # print(f"Movie '{title}' deleted successfully.")
+        except Exception as e:
+            print(f"Error: {e}")
+
 
 def update_movie(title, rating):
     """Update a movie's rating in the database."""
